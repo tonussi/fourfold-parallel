@@ -91,6 +91,8 @@
     "examples_title": "Modelos e Exemplos",
     "examples_description": "Use um destes modelos de leitura paralela ou baixe o CSV para consulta.",
     "tap_to_load": "Toque para carregar",
+    "click_to_load": "Clique para carregar",
+    "download_example": "Baixar CSV de {{name}}",
     "open_example": "Abrir modelo {{name}}",
     "restore_default": "Restaurar Padrão",
     "sections_count": "{{count}} Seções",
