@@ -77,11 +77,6 @@ export default function SettingsSection() {
   }
 
   const handleExampleClick = (example) => {
-    if (!isSmartphoneViewport()) {
-      handleDownloadExample(example.file)
-      return
-    }
-
     if (exampleLoading) return
     setExampleError(null)
     setExampleLoading(true)
@@ -101,10 +96,8 @@ export default function SettingsSection() {
     }
   }
 
-  const exampleButtonLabel = (example) =>
-    isSmartphoneViewport()
-      ? t('app.tap_to_load')
-      : t('app.open_example', { name: example.name })
+  const loadHint = () =>
+    isSmartphoneViewport() ? t('app.tap_to_load') : t('app.click_to_load')
 
   return (
     <div className="h-[calc(100vh-220px)] md:h-[calc(100vh-200px)] overflow-y-auto p-4 lg:p-6 mb-16 md:mb-0">
@@ -117,12 +110,7 @@ export default function SettingsSection() {
         <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
           <div className="flex items-center gap-3 mb-4">
             <div className="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600">
-              <FileUp size={20} className="sm:hidden" aria-hidden="true" />
-              <Download
-                size={20}
-                className="hidden sm:block"
-                aria-hidden="true"
-              />
+              <FileUp size={20} aria-hidden="true" />
             </div>
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">
               {t('app.examples_title')}
@@ -138,44 +126,49 @@ export default function SettingsSection() {
           )}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {EXAMPLES.map((example) => (
-              <button
-                key={example.file}
-                onClick={() => handleExampleClick(example)}
-                onKeyDown={(event) => handleExampleKeyDown(event, example)}
-                disabled={exampleLoading}
-                className="w-full flex items-center justify-between p-4 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 hover:border-indigo-300 dark:hover:border-indigo-500/50 hover:bg-white dark:hover:bg-slate-900 transition-all text-left group"
-                title={example.tooltip}
-                aria-label={t('app.open_example', { name: example.name })}
-              >
-                <div className="text-left flex-1 min-w-0 mr-4">
-                  <p className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
-                    {example.name}
-                  </p>
-                  <div className="flex items-center gap-2 mt-1">
-                    <span className="text-[9px] font-bold uppercase tracking-wider bg-slate-200/60 dark:bg-slate-800 px-1.5 py-0.5 rounded text-slate-600 dark:text-slate-400 shrink-0">
-                      {example.type}
-                    </span>
-                    {example.tooltip && (
-                      <span className="text-[10px] text-slate-400 dark:text-slate-500 truncate italic">
-                        {example.tooltip}
+              <div key={example.file} className="relative group">
+                <button
+                  onClick={() => handleExampleClick(example)}
+                  onKeyDown={(event) => handleExampleKeyDown(event, example)}
+                  disabled={exampleLoading}
+                  className="w-full flex items-center justify-between p-4 sm:pr-14 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 hover:border-indigo-300 dark:hover:border-indigo-500/50 hover:bg-white dark:hover:bg-slate-900 transition-all text-left"
+                  title={example.tooltip}
+                  aria-label={t('app.open_example', { name: example.name })}
+                >
+                  <div className="text-left flex-1 min-w-0 mr-4">
+                    <p className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
+                      {example.name}
+                    </p>
+                    <div className="flex items-center gap-2 mt-1">
+                      <span className="text-[9px] font-bold uppercase tracking-wider bg-slate-200/60 dark:bg-slate-800 px-1.5 py-0.5 rounded text-slate-600 dark:text-slate-400 shrink-0">
+                        {example.type}
                       </span>
-                    )}
+                      {example.tooltip && (
+                        <span className="text-[10px] text-slate-400 dark:text-slate-500 truncate italic">
+                          {example.tooltip}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                      {loadHint()}
+                    </p>
                   </div>
-                  <p className="mt-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 sm:hidden">
-                    {exampleButtonLabel(example)}
-                  </p>
-                </div>
-                <FileUp
-                  size={18}
-                  className="shrink-0 text-indigo-500 sm:hidden"
-                  aria-hidden="true"
-                />
-                <Download
-                  size={16}
-                  className="hidden shrink-0 text-slate-400 transition-colors group-hover:text-indigo-500 sm:block"
-                  aria-hidden="true"
-                />
-              </button>
+                  <FileUp
+                    size={18}
+                    className="shrink-0 text-indigo-500 sm:hidden"
+                    aria-hidden="true"
+                  />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDownloadExample(example.file)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 hidden sm:flex items-center justify-center p-2 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:text-indigo-400 dark:hover:bg-indigo-900/30 transition-colors"
+                  title={t('app.download_example', { name: example.name })}
+                  aria-label={t('app.download_example', { name: example.name })}
+                >
+                  <Download size={16} aria-hidden="true" />
+                </button>
+              </div>
             ))}
           </div>
         </div>

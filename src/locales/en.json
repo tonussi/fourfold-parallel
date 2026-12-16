@@ -92,6 +92,8 @@
     "examples_title": "Templates and Examples",
     "examples_description": "Use one of these parallel reading templates or download its CSV for reference.",
     "tap_to_load": "Tap to load",
+    "click_to_load": "Click to load",
+    "download_example": "Download CSV of {{name}}",
     "open_example": "Open template {{name}}",
     "restore_default": "Restore Default",
     "sections_count": "{{count}} Sections",
