@@ -1,5 +1,10 @@
 import api from './api'
 
+/** Fired on `window` when the server rejects the stored token (expired or invalid). */
+export const SESSION_EXPIRED_EVENT = 'auth:session-expired'
+export const notifySessionExpired = () =>
+  window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT))
+
 /**
  * Authentication Service
  */
@@ -59,6 +64,22 @@ const authService = {
       localStorage.setItem('token', response.data.token)
     }
     return response.data
+  },
+
+  /**
+   * True when there is no stored token or its `exp` has passed.
+   * Only reads the payload; the server still verifies the signature.
+   */
+  isTokenExpired() {
+    const token = localStorage.getItem('token')
+    if (!token) return true
+    try {
+      const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
+      const { exp } = JSON.parse(atob(payload))
+      return typeof exp === 'number' && exp * 1000 <= Date.now()
+    } catch {
+      return true
+    }
   },
 
   /**

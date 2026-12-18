@@ -33,9 +33,11 @@ api.interceptors.response.use(
       error.response &&
       (error.response.status === 401 || error.response.status === 403)
     ) {
-      // Optional: Clear token and redirect to login if session expired
-      // localStorage.removeItem('token');
-      // window.location.href = '/login';
+      // The stored token was rejected: let AuthContext log the user out (-> login page).
+      // A failed login is a wrong password, not an expired session.
+      if (!error.config?.url?.includes('/api/auth/login')) {
+        window.dispatchEvent(new Event('auth:session-expired'))
+      }
     }
     return Promise.reject(error)
   }

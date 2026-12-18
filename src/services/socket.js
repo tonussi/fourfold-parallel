@@ -30,6 +30,12 @@ socket.on('disconnect', (reason) => {
 
 socket.on('connect_error', (err) => {
   console.warn('[ws] connection error', err.message)
+  // bible-api rejects an expired or invalid token with this message. Retrying with the same
+  // token cannot work, so stop and send the user back to the login page.
+  if (err.message === 'AuthenticationError' && localStorage.getItem('token')) {
+    socket.disconnect()
+    window.dispatchEvent(new Event('auth:session-expired'))
+  }
 })
 
 // Keep track of active job IDs that we are waiting for.

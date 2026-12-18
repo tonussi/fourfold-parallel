@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
-import authService from '../services/authService'
+import authService, { SESSION_EXPIRED_EVENT } from '../services/authService'
 
 const AuthContext = createContext()
 
@@ -9,10 +9,24 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const currentUser = authService.getCurrentUser()
-    if (currentUser) {
+    if (currentUser && !authService.isTokenExpired()) {
       setUser(currentUser)
+    } else if (currentUser) {
+      // Saved session from an earlier run whose token has expired: ask to sign in again
+      // instead of showing a signed-in app where every request is rejected.
+      authService.logout()
     }
     setLoading(false)
+  }, [])
+
+  // The server rejected the token (api 401/403 or socket auth error): back to the login page
+  useEffect(() => {
+    const onExpired = () => {
+      authService.logout()
+      setUser(null)
+    }
+    window.addEventListener(SESSION_EXPIRED_EVENT, onExpired)
+    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, onExpired)
   }, [])
 
   // Refresh the auth token every hour
