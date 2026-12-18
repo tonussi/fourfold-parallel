@@ -38,6 +38,16 @@ socket.on('connect_error', (err) => {
   }
 })
 
+/**
+ * Connects unless a connection is already up or under way.
+ * Calling socket.connect() again while the handshake is in flight sends a second CONNECT
+ * packet; the server then closes the transport and every result sent until the automatic
+ * reconnect (about a second later) is lost.
+ */
+export function connectSocket() {
+  if (!socket.connected && !socket.active) socket.connect()
+}
+
 // Keep track of active job IDs that we are waiting for.
 const activeJobs = new Set()
 
@@ -49,10 +59,7 @@ export function registerJob(jobId) {
   if (!jobId) return
   activeJobs.add(String(jobId))
   console.log(`[ws] Registered job ${jobId}. Active jobs:`, Array.from(activeJobs))
-  if (!socket.connected) {
-    console.log(`[ws] Connecting for job ${jobId}`)
-    socket.connect()
-  }
+  connectSocket()
 }
 
 /**
@@ -80,10 +87,7 @@ function resetActivityTimer() {
   if (activityTimer) clearTimeout(activityTimer)
 
   // If the socket was disconnected due to inactivity, reconnect it
-  if (!socket.connected) {
-    console.log('[ws] User active again, reconnecting...')
-    socket.connect()
-  }
+  connectSocket()
 
   activityTimer = setTimeout(() => {
     console.log('[ws] Disconnecting due to inactivity (3 hours)')

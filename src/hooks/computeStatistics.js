@@ -1,5 +1,5 @@
 import api from '../services/api'
-import socket, { registerJob, deregisterJob } from '../services/socket'
+import socket, { registerJob, deregisterJob, connectSocket } from '../services/socket'
 
 /**
  * ComputeStatisticsWorker — offloads heavy computation to the backend
@@ -96,7 +96,7 @@ class ComputeStatisticsWorker {
           executeJob()
         }
         socket.on('connect', onConnect)
-        socket.connect()
+        connectSocket()
         
         // Safety timeout in case socket never connects
         setTimeout(() => {

@@ -5,7 +5,7 @@ import { bcv_parser } from 'bible-passage-reference-parser/esm/bcv_parser.js'
 import * as en from 'bible-passage-reference-parser/esm/lang/en.js'
 import * as pt from 'bible-passage-reference-parser/esm/lang/pt.js'
 import api from '@src/services/api'
-import socket, { registerJob, deregisterJob } from '@src/services/socket'
+import socket, { registerJob, deregisterJob, connectSocket } from '@src/services/socket'
 
 /** Translations served by bible-api (key = what the UI shows and sends as `publisher`). */
 export const BibleVersionEnum = Object.freeze({
@@ -117,7 +117,7 @@ function ensureSocketConnected() {
       resolve()
     }
     socket.once('connect', onConnect)
-    socket.connect()
+    connectSocket()
   })
 }
 
@@ -147,6 +147,7 @@ function receiveJobResult(queue) {
       clearTimeout(timer)
       socket.off('process-completed', onCompleted)
       socket.off('process-failed', onFailed)
+      socket.off('disconnect', onDisconnect)
       if (jobId) deregisterJob(jobId)
     }
     const settle = (payload) => {
@@ -164,6 +165,14 @@ function receiveJobResult(queue) {
       if (jobId === null) return early.set(String(payload.jobId), failed)
       if (String(payload.jobId) === jobId) settle(failed)
     }
+
+    // A result pushed while the socket is down never arrives. Fail now so the caller can
+    // retry, instead of waiting for the timeout.
+    function onDisconnect() {
+      cleanup()
+      reject(new Error('Connection to bible-api was lost while waiting for verses'))
+    }
+    socket.on('disconnect', onDisconnect)
 
     // Listen before queueing: the job can finish before the HTTP response arrives.
     socket.on('process-completed', onCompleted)
