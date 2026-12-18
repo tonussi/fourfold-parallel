@@ -48,7 +48,8 @@
     "align_left": "Align left",
     "align_justify": "Justify text",
     "version": "Version",
-    "go_to_section": "Go to section {{index}}"
+    "go_to_section": "Go to section {{index}}",
+    "find_passage": "Find a passage"
   },
   "import": {
     "title": "Import Parallel Verses",
@@ -205,5 +206,23 @@
     "login": "Login",
     "authenticating": "Authenticating...",
     "login_failed": "Login failed"
+  },
+  "verse_search": {
+    "title": "Find a passage",
+    "placeholder": "Mark 14:1-7",
+    "book": "Book",
+    "chapter": "Chapter",
+    "verses": "Verses",
+    "from": "From",
+    "to": "To",
+    "chapters_count_one": "{{count}} chapter",
+    "chapters_count_other": "{{count}} chapters",
+    "sections_count_one": "{{count}} section",
+    "sections_count_other": "{{count}} sections",
+    "results_title": "Sections",
+    "results_one": "{{count}} section with {{reference}}",
+    "results_other": "{{count}} sections with {{reference}}",
+    "hint": "Pick a book and a chapter, or type a reference such as Mark 14:1-7.",
+    "no_results": "No section has this passage."
   }
 }

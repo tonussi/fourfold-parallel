@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { ChevronLeft, ChevronRight, Type, Sparkles } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Type, Sparkles, Search } from 'lucide-react'
 import TextAlignmentToggle from './TextAlignmentToggle'
 
 const FONTS = [
@@ -23,6 +23,7 @@ export default function SectionNav({
   textAlignment,
   onTextAlignmentChange,
   onOpenAI,
+  onOpenSearch,
 }) {
   const { t } = useTranslation()
 
@@ -82,6 +83,21 @@ export default function SectionNav({
           >
             <ChevronRight size={20} />
           </button>
+
+          {/* Find a passage (mobile) */}
+          {onOpenSearch && (
+            <button
+              onClick={onOpenSearch}
+              className="w-10 h-10 flex items-center justify-center rounded-xl
+                       bg-slate-100 dark:bg-slate-800
+                       text-slate-700 dark:text-slate-300
+                       active:scale-95 transition-all shrink-0"
+              aria-label={t('nav.find_passage')}
+              title={t('nav.find_passage')}
+            >
+              <Search size={18} />
+            </button>
+          )}
 
           {/* AI Button (mobile) */}
           {onOpenAI && (
@@ -219,6 +235,21 @@ export default function SectionNav({
             >
               <ChevronRight size={24} />
             </button>
+
+            {/* Find a passage (desktop) */}
+            {onOpenSearch && (
+              <button
+                onClick={onOpenSearch}
+                className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5
+                         text-sm font-semibold text-slate-600 transition-colors hover:border-indigo-400 hover:text-indigo-600
+                         dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-indigo-500 dark:hover:text-indigo-300"
+                aria-label={t('nav.find_passage')}
+                title={`${t('nav.find_passage')} (Ctrl+K)`}
+              >
+                <Search size={16} />
+                <span className="hidden xl:inline">{t('nav.find_passage')}</span>
+              </button>
+            )}
 
             <div className="flex items-end gap-4 ml-4 border-l border-slate-200 dark:border-slate-700 pl-4">
               {/* AI Button (desktop) */}

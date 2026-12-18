@@ -204,3 +204,10 @@ export async function fetchVerses(reference, version) {
   }))
   return waitForJob(() => api.post('/api/process', { segments }))
 }
+
+const versification = parsers[0].translation_info('default').chapters
+
+/** Verses in each chapter of a book (by number, 1-66): verseCounts(41) -> [45, 28, ...]. */
+export function verseCounts(book) {
+  return versification[OSIS_BOOKS[book - 1]] || []
+}

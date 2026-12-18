@@ -72,6 +72,7 @@ import Footer from '@src/components/ParallelReader/Footer'
 import AIModal from '@src/components/ParallelReader/AIModal'
 import NoteEditor from '@src/components/NoteEditor'
 import NoteActionMenu from '@src/components/NoteActionMenu'
+import VersePicker from '@src/components/VersePicker'
 import './App.css'
 
 function ParallelReader() {
@@ -84,6 +85,7 @@ function ParallelReader() {
   const [loadFailed, setLoadFailed] = useState(false)
   const [highlightedWord, setHighlightedWord] = useState(null)
   const [isAIModalOpen, setIsAIModalOpen] = useState(false)
+  const [isVersePickerOpen, setIsVersePickerOpen] = useState(false)
   const [noteContext, setNoteContext] = useState(null)
   const [isNoteEditorOpen, setIsNoteEditorOpen] = useState(false)
   const loadAbortRef = useRef(null)
@@ -163,6 +165,18 @@ function ParallelReader() {
     window.addEventListener('keydown', handleFontHotkey)
     return () => window.removeEventListener('keydown', handleFontHotkey)
   }, [dispatch])
+
+  // Ctrl+K (or Cmd+K) opens the passage finder
+  useEffect(() => {
+    const handleFindHotkey = (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setIsVersePickerOpen(true)
+      }
+    }
+    window.addEventListener('keydown', handleFindHotkey)
+    return () => window.removeEventListener('keydown', handleFindHotkey)
+  }, [])
 
   // Detect mobile viewport
   useEffect(() => {
@@ -485,6 +499,7 @@ function ParallelReader() {
           dispatch(setTextAlignment(alignment))
         }
         onOpenAI={() => setIsAIModalOpen(true)}
+        onOpenSearch={() => setIsVersePickerOpen(true)}
       />
 
       <main className="flex-1 overflow-hidden">
@@ -538,6 +553,17 @@ function ParallelReader() {
         onClose={() => setIsAIModalOpen(false)}
         currentSection={mergedCurrentSection}
       />
+      {isVersePickerOpen && (
+        <VersePicker
+          sections={displaySections}
+          onSelect={(index, gospel) => {
+            dispatch(setCurrentSectionIndex(index))
+            dispatch(setActiveGospelTab(gospel))
+            setActiveSection('read')
+          }}
+          onClose={() => setIsVersePickerOpen(false)}
+        />
+      )}
       {noteContext && (
         <>
           {!isNoteEditorOpen && (

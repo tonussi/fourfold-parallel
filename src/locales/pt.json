@@ -47,7 +47,8 @@
     "align_left": "Alinhar à esquerda",
     "align_justify": "Justificar texto",
     "version": "Versão",
-    "go_to_section": "Ir para seção {{index}}"
+    "go_to_section": "Ir para seção {{index}}",
+    "find_passage": "Buscar passagem"
   },
   "import": {
     "title": "Importar Versículos Paralelos",
@@ -202,5 +203,23 @@
     "login": "Entrar",
     "authenticating": "Autenticando...",
     "login_failed": "Falha no login"
+  },
+  "verse_search": {
+    "title": "Buscar passagem",
+    "placeholder": "Marcos 14:1-7",
+    "book": "Livro",
+    "chapter": "Capítulo",
+    "verses": "Versículos",
+    "from": "De",
+    "to": "Até",
+    "chapters_count_one": "{{count}} capítulo",
+    "chapters_count_other": "{{count}} capítulos",
+    "sections_count_one": "{{count}} sessão",
+    "sections_count_other": "{{count}} sessões",
+    "results_title": "Sessões",
+    "results_one": "{{count}} sessão com {{reference}}",
+    "results_other": "{{count}} sessões com {{reference}}",
+    "hint": "Escolha um livro e um capítulo, ou digite uma referência como Marcos 14:1-7.",
+    "no_results": "Nenhuma sessão tem essa passagem."
   }
 }
